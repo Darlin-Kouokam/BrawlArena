@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.image.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.text.*?>
+
+<StackPane fx:controller="g62415.prj4.BrawlArena.Controller.VictoireController"
+           xmlns="http://javafx.com/javafx/17.0.12"
+           xmlns:fx="http://javafx.com/fxml"
+           prefWidth="1000.0" prefHeight="800.0"
+           stylesheets="@styles/other-styles.css">
+
+    <ImageView fx:id="backgroundImage"
+               fitWidth="1000.0" fitHeight="800.0"
+               preserveRatio="false" smooth="true">
+        <image>
+            <Image url="@images/victory-background.png" />
+        </image>
+    </ImageView>
+
+    <VBox alignment="CENTER" spacing="30">
+        <Label fx:id="victoryLabel" text="Victoire !" styleClass="section-title">
+            <font>
+                <Font size="48"/>
+            </font>
+        </Label>
+
+        <Button text="Quitter le jeu" onAction="#handleEnd" styleClass="control-button"
+                prefWidth="300" prefHeight="60" />
+    </VBox>
+</StackPane>

@@ -1,0 +1,412 @@
+/*
+ * CSS pour interface de jeu western - optimisé pour 800x1000px
+ * Basé sur le design existant avec améliorations pour la lisibilité et l'harmonie
+ */
+
+/* Styles généraux et variables */
+* {
+    -fx-western-gold: #d4af37;
+    -fx-western-gold-light: #f8e9a1;
+    -fx-western-gold-dark: #a67c00;
+    -fx-western-brown: #3e2723;
+    -fx-western-brown-light: #6a4f4b;
+    -fx-western-brown-dark: #1b0000;
+    -fx-western-red: #b71c1c;
+    -fx-western-red-light: #f05545;
+    -fx-western-red-dark: #7f0000;
+    -fx-glass-white: rgba(255, 255, 255, 0.15);
+    -fx-glass-border: rgba(255, 255, 255, 0.25);
+    -fx-glass-highlight: rgba(255, 255, 255, 0.35);
+    -fx-glass-shadow: rgba(0, 0, 0, 0.5);
+}
+
+.root {
+    -fx-font-family: "Cinzel", "Trajan Pro", "Times New Roman", serif;
+    -fx-background-color: black;
+}
+
+/* Titres et textes */
+.section-title {
+    -fx-text-fill: -fx-western-gold;
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.7), 10, 0, 0, 0);
+    -fx-padding: 10px 0;
+}
+
+.section-subtitle {
+    -fx-text-fill: -fx-western-gold-light;
+    -fx-font-size: 18px;
+    -fx-font-style: italic;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.5), 5, 0, 0, 0);
+}
+
+/* Conteneurs principaux */
+.content-container {
+    -fx-padding: 20px;
+    -fx-spacing: 15px;
+}
+
+/* Panneaux et sections */
+.glass-panel, .settings-section, .rule-section, .stat-card, .reward-card {
+    -fx-background-color: linear-gradient(to bottom right, -fx-glass-white, rgba(255, 255, 255, 0.05));
+    -fx-background-radius: 15px;
+    -fx-border-color: -fx-glass-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 15px;
+    -fx-effect: dropshadow(three-pass-box, -fx-glass-shadow, 10, 0, 0, 0);
+    -fx-padding: 15px;
+}
+
+/* ScrollPane personnalisé */
+.rules-container {
+    -fx-background-color: transparent;
+    -fx-border-color: -fx-glass-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 15px;
+    -fx-padding: 0;
+}
+
+.rules-container > .viewport {
+    -fx-background-color: transparent;
+}
+
+.rules-container > .scroll-bar:vertical {
+    -fx-background-color: transparent;
+}
+
+.rules-container > .scroll-bar:vertical > .thumb {
+    -fx-background-color: -fx-western-gold-dark;
+    -fx-background-radius: 10px;
+}
+
+.rules-container > .scroll-bar:vertical > .track {
+    -fx-background-color: rgba(0, 0, 0, 0.3);
+    -fx-background-radius: 10px;
+}
+
+/* Styles pour les règles */
+.rules-content {
+    -fx-padding: 20px;
+    -fx-spacing: 25px;
+    -fx-background-color: transparent;
+}
+
+.rule-title {
+    -fx-text-fill: -fx-western-gold;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.5), 5, 0, 0, 0);
+    -fx-padding: 0 0 5px 0;
+}
+
+.rule-text {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-wrap-text: true;
+    -fx-line-spacing: 5px;
+}
+
+/* Styles pour les personnages */
+.character-info {
+    -fx-background-color: rgba(0, 0, 0, 0.3);
+    -fx-background-radius: 10px;
+    -fx-border-color: -fx-western-gold-dark;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-padding: 10px;
+}
+
+.character-info-name {
+    -fx-text-fill: -fx-western-gold;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.character-info-stat {
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+}
+
+/* Styles pour les paramètres */
+.settings-container {
+    -fx-padding: 10px;
+    -fx-spacing: 20px;
+}
+
+.settings-section-title {
+    -fx-text-fill: -fx-western-gold;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.5), 5, 0, 0, 0);
+    -fx-padding: 0 0 10px 0;
+}
+
+.settings-label {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+}
+
+.settings-value {
+    -fx-text-fill: -fx-western-gold-light;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* Styles pour les contrôles */
+.control-button {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-western-gold;
+    -fx-background-color: rgba(0, 0, 0, 0.5);
+    -fx-background-radius: 20px;
+    -fx-border-color: -fx-western-gold;
+    -fx-border-width: 1px;
+    -fx-border-radius: 20px;
+    -fx-padding: 10px 20px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.4), 5, 0, 0, 0);
+}
+
+.control-button:hover {
+    -fx-background-color: rgba(212, 175, 55, 0.2);
+    -fx-border-color: -fx-western-gold-light;
+    -fx-text-fill: -fx-western-gold-light;
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+    -fx-effect: dropshadow(three-pass-box, -fx-western-gold, 10, 0, 0, 0);
+}
+
+.control-button:pressed {
+    -fx-background-color: rgba(166, 124, 0, 0.3);
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+    -fx-translate-y: 1px;
+}
+
+.confirm-button {
+    -fx-background-color: rgba(0, 100, 0, 0.5);
+    -fx-border-color: #00aa00;
+}
+
+.confirm-button:hover {
+    -fx-background-color: rgba(0, 150, 0, 0.3);
+    -fx-border-color: #00cc00;
+    -fx-effect: dropshadow(three-pass-box, #00aa00, 10, 0, 0, 0);
+}
+
+/* Styles pour les sliders */
+.slider .track {
+    -fx-background-color: rgba(255, 255, 255, 0.2);
+    -fx-background-radius: 5px;
+    -fx-pref-height: 8px;
+}
+
+.slider .thumb {
+    -fx-background-color: -fx-western-gold;
+    -fx-background-radius: 50%;
+    -fx-pref-height: 18px;
+    -fx-pref-width: 18px;
+    -fx-effect: dropshadow(three-pass-box, black, 5, 0, 0, 0);
+}
+
+.slider .thumb:hover {
+    -fx-background-color: -fx-western-gold-light;
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
+}
+
+/* ComboBox personnalisé */
+.combo-box {
+    -fx-background-color: rgba(0, 0, 0, 0.5);
+    -fx-background-radius: 10px;
+    -fx-border-color: -fx-western-gold-dark;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-padding: 5px;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-background-color: transparent;
+}
+
+.combo-box .list-view {
+    -fx-background-color: rgba(30, 30, 30, 0.9);
+    -fx-background-radius: 10px;
+    -fx-border-color: -fx-western-gold-dark;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+}
+
+.combo-box .list-view .list-cell:hover {
+    -fx-background-color: rgba(212, 175, 55, 0.3);
+}
+
+.combo-box .list-view .list-cell:selected {
+    -fx-background-color: rgba(212, 175, 55, 0.5);
+    -fx-text-fill: white;
+}
+
+.combo-box .arrow {
+    -fx-background-color: -fx-western-gold;
+}
+
+/* CheckBox personnalisé */
+.check-box .box {
+    -fx-background-color: rgba(0, 0, 0, 0.5);
+    -fx-border-color: -fx-western-gold-dark;
+    -fx-border-width: 1px;
+    -fx-border-radius: 3px;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: -fx-western-gold;
+}
+
+.check-box:selected .box {
+    -fx-background-color: rgba(30, 30, 30, 0.8);
+}
+
+/* Styles de la table principale */
+.matches-table {
+    -fx-background-color: transparent;
+    -fx-background-radius: 15px;
+    -fx-border-color: -fx-western-gold;
+    -fx-border-width: 3px;
+    -fx-border-radius: 15px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.7), 15, 0, 2, 2);
+    -fx-padding: 0;
+}
+
+/* Fond de la table avec motif stylisé */
+.matches-table .placeholder {
+    -fx-background-color: linear-gradient(to bottom, rgba(62, 39, 35, 0.9), rgba(27, 0, 0, 0.9));
+    -fx-background-radius: 12px;
+}
+
+/* En-têtes des colonnes */
+.matches-table .column-header {
+    -fx-background-color: linear-gradient(to bottom, -fx-western-brown, -fx-western-brown-dark);
+    -fx-border-color: -fx-western-gold;
+    -fx-border-width: 0 1px 2px 0;
+    -fx-text-fill: -fx-western-gold-light;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER;
+    -fx-padding: 12px;
+    -fx-effect: innershadow(three-pass-box, rgba(0, 0, 0, 0.4), 5, 0.0, 0, 1);
+}
+
+.matches-table .column-header-background {
+    -fx-background-color: -fx-western-brown-dark;
+    -fx-background-radius: 12px 12px 0 0;
+    -fx-padding: 0;
+}
+
+.matches-table .column-header:last-visible {
+    -fx-border-width: 0 0 2px 0;
+}
+
+.matches-table .filler {
+    -fx-background-color: -fx-western-brown-dark;
+    -fx-border-color: -fx-western-gold;
+    -fx-border-width: 0 0 2px 0;
+}
+
+/* Lignes */
+.matches-table .table-row-cell {
+    -fx-background-color: linear-gradient(to right, rgba(255, 255, 255, 0.95), rgba(248, 233, 161, 0.3), rgba(255, 255, 255, 0.95));
+    -fx-text-fill: #333333;
+    -fx-font-size: 15px;
+    -fx-font-weight: normal;
+    -fx-padding: 10px 0;
+    -fx-border-color: -fx-western-gold-dark;
+    -fx-border-width: 0 0 1px 0;
+    -fx-cell-size: 45px;
+}
+
+.matches-table .table-row-cell:odd {
+    -fx-background-color: linear-gradient(to right, rgba(248, 245, 235, 0.9), rgba(212, 175, 55, 0.15), rgba(248, 245, 235, 0.9));
+}
+
+/* Dernière ligne sans bordure inférieure */
+.matches-table .table-row-cell:last-visible {
+    -fx-border-width: 0;
+}
+
+/* Hover */
+.matches-table .table-row-cell:hover {
+    -fx-background-color: linear-gradient(to right, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.4), rgba(212, 175, 55, 0.2));
+    -fx-cursor: hand;
+}
+
+/* Sélection */
+.matches-table .table-row-cell:selected {
+    -fx-background-color: linear-gradient(to right, rgba(166, 124, 0, 0.3), rgba(212, 175, 55, 0.7), rgba(166, 124, 0, 0.3));
+    -fx-text-fill: #000000;
+    -fx-font-weight: bold;
+    -fx-border-color: -fx-western-gold;
+    -fx-border-width: 1px 0;
+}
+
+/* Cellules de la table */
+.matches-table .table-cell {
+    -fx-text-fill: #333333;
+    -fx-alignment: CENTER;
+    -fx-padding: 5px 10px;
+    -fx-border-color: transparent rgba(166, 124, 0, 0.3) transparent transparent;
+    -fx-border-width: 0 1px 0 0;
+    -fx-font-family: "Cinzel", "Times New Roman", serif;
+}
+
+.matches-table .table-cell:last-visible {
+    -fx-border-width: 0;
+}
+
+/* Effet spécial sur les cellules pour un effet plus western */
+.matches-table .table-cell:hover {
+    -fx-effect: dropshadow(three-pass-box, -fx-western-gold, 8, 0.0, 0, 0);
+}
+
+/* Cellule personnalisée pour le vainqueur */
+.matches-table .table-cell .winner-cell {
+    -fx-text-fill: -fx-western-gold-dark;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(three-pass-box, -fx-western-gold, 10, 0.5, 0, 0);
+    -fx-background-color: rgba(248, 233, 161, 0.2);
+    -fx-background-radius: 10px;
+    -fx-padding: 5px 8px;
+}
+
+/* Placeholder quand aucun match n'est disponible */
+.matches-table .placeholder .label {
+    -fx-text-fill: -fx-western-gold-light;
+    -fx-font-style: italic;
+    -fx-font-size: 16px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.5), 3, 0, 0, 0);
+}
+
+/* Scroll bars personnalisées pour la table */
+.matches-table .scroll-bar:vertical,
+.matches-table .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+}
+
+.matches-table .scroll-bar:vertical .thumb,
+.matches-table .scroll-bar:horizontal .thumb {
+    -fx-background-color: -fx-western-gold-dark;
+    -fx-background-radius: 10px;
+}
+
+.matches-table .scroll-bar:vertical .track,
+.matches-table .scroll-bar:horizontal .track {
+    -fx-background-color: rgba(0, 0, 0, 0.3);
+    -fx-background-radius: 10px;
+}
+
+/* Décoration supplémentaire pour les coins de la table */
+.matches-table .corner {
+    -fx-background-color: -fx-western-brown-dark;
+}

@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.shape.*?>
+
+<AnchorPane fx:id="rootPane" prefHeight="800.0" prefWidth="800.0" stylesheets="@styles/main-style.css"
+            xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="g62415.prj4.BrawlArena.Controller.ArenaController">
+
+    <!-- Fond de l'arène - ajusté à la nouvelle taille -->
+    <ImageView fx:id="backgroundImage" fitHeight="800.0" fitWidth="1000.0"
+               pickOnBounds="true">
+        <effect>
+            <ColorAdjust brightness="-0.1" contrast="0.1" saturation="0.2"/>
+        </effect>
+        <Image url="@images/mainArena.png"/>
+    </ImageView>
+
+    <!-- Overlay pour les effets visuels - ajusté à la nouvelle taille -->
+    <Pane fx:id="effectsOverlay" prefHeight="800.0" prefWidth="1000.0" mouseTransparent="true" />
+
+    <!-- Barre de temps en haut - ajustée pour la nouvelle largeur -->
+    <!-- Zone du joueur 1 (gauche) - ajustée pour la nouvelle taille -->
+    <VBox layoutX="80.0" layoutY="120.0" spacing="15" alignment="CENTER">
+        <!-- Nom du joueur -->
+        <Label fx:id="labelBrawlersGauche" styleClass="player-name" textFill="white">
+            <font>
+                <Font name="Impact" size="28" />
+            </font>
+            <effect>
+                <DropShadow />
+            </effect>
+        </Label>
+
+        <!-- Barre de vie - adaptée -->
+        <StackPane>
+            <ProgressBar fx:id="player1HealthBar" prefHeight="20.0" prefWidth="140.0" progress="1.0"
+                         styleClass="health-bar" translateY="20" />
+            <Label fx:id="player1HealthLabel" text="100 / 100" textFill="white">
+                <font><Font size="14" /></font>
+                <effect><DropShadow /></effect>
+            </Label>
+        </StackPane>
+
+
+        <StackPane prefHeight="300.0" prefWidth="180.0" maxHeight="300.0">
+            <ImageView fx:id="p1Brawlers" fitHeight="300.0" fitWidth="180.0" pickOnBounds="true" preserveRatio="true">
+                <effect>
+                    <DropShadow/>
+                </effect>
+            </ImageView>
+        </StackPane>
+
+        <!-- Boutons d'action - adaptés -->
+        <HBox spacing="15" alignment="CENTER">
+            <Button fx:id="btnAttack1" text="Attaquer" styleClass="action-button" onAction="#handleAttack1">
+                <font>
+                    <Font size="16" />
+                </font>
+            </Button>
+
+            <Button fx:id="btnDefend1" text="Défendre" styleClass="action-button" onAction="#handleDefend1">
+                <font>
+                    <Font size="16" />
+                </font>
+            </Button>
+            <Button fx:id="btnChangeBrawler1" text="Switch" styleClass="action-button" onAction="#handleChangeBrawlerGauche">
+                <font>
+                    <Font size="16" />
+                </font>
+            </Button>
+
+        </HBox>
+    </VBox>
+
+    <!-- Zone du joueur 2 (droite) - ajustée pour la nouvelle taille -->
+    <VBox layoutX="750.0" layoutY="120.0" spacing="15" alignment="CENTER">
+        <!-- Nom du joueur -->
+        <Label fx:id="labelBrawlersDroite" styleClass="player-name" textFill="white">
+            <font>
+                <Font name="Impact" size="28" />
+            </font>
+            <effect>
+                <DropShadow />
+            </effect>
+        </Label>
+
+        <!-- Barre de vie - adaptée -->
+        <StackPane>
+            <ProgressBar fx:id="player2HealthBar" prefHeight="20.0" prefWidth="140.0" progress="1.0"
+                         styleClass="health-bar" translateY="20" />
+            <Label fx:id="player2HealthLabel" text="100 / 100" textFill="white">
+                <font><Font size="14" /></font>
+                <effect><DropShadow /></effect>
+            </Label>
+        </StackPane>
+
+
+        <!-- Personnage avec animation - adapté -->
+        <StackPane prefHeight="300.0" prefWidth="180.0" maxHeight="300.0" >
+            <ImageView fx:id="p2Brawlers" fitHeight="300.0" fitWidth="180.0" pickOnBounds="true" preserveRatio="true">
+                <effect>
+                    <DropShadow/>
+                </effect>
+            </ImageView>
+
+        </StackPane>
+
+        <!-- Boutons d'action (pour le mode 2 joueurs) - adaptés -->
+        <HBox spacing="15" alignment="CENTER">
+            <Button fx:id="btnAttack2" text="Attaquer" styleClass="action-button" onAction="#handleAttack2">
+                <font>
+                    <Font size="16" />
+                </font>
+            </Button>
+            <Button fx:id="btnDefend2" text="Défendre" styleClass="action-button" onAction="#handleDefend2">
+                <font>
+                    <Font size="16" />
+                </font>
+            </Button>
+        </HBox>
+        <HBox spacing="15" alignment="CENTER">
+            <Button fx:id="btnChangeBrawler2" text="Switch" styleClass="action-button" onAction="#handleChangeBrawlerDroite">
+                <font>
+                    <Font size="16" />
+                </font>
+            </Button>
+        </HBox>
+
+    </VBox>
+
+    <!-- Boutons de contrôle en bas - ajustés -->
+    <HBox alignment="CENTER" spacing="30" layoutY="750.0" layoutX="425.0">
+        <Button fx:id="btnQuit" text="Quitter" styleClass="control-button" onAction="#handleQuit">
+            <font>
+                <Font size="16" />
+            </font>
+        </Button>
+    </HBox>
+
+</AnchorPane>

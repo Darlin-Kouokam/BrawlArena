@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane fx:id="rootPane" prefHeight="800.0" prefWidth="1000.0" stylesheets="@styles/other-styles.css"
+            xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="g62415.prj4.BrawlArena.Controller.RulesController">
+
+    <ImageView fx:id="backgroundImage" fitHeight="800.0" fitWidth="1000.0"
+               pickOnBounds="false" preserveRatio="false" opacity="0.15">
+        <image>
+            <Image url="@images/RulesBackground.png" />
+        </image>
+    </ImageView>
+
+    <VBox alignment="TOP_CENTER" prefWidth="1000.0" spacing="20" AnchorPane.topAnchor="0">
+
+        <!-- Titre -->
+        <VBox alignment="CENTER" spacing="10" styleClass="header-box">
+            <Label styleClass="section-title" text="RÈGLES DU JEU">
+                <font>
+                    <Font name="System Bold" size="36" />
+                </font>
+            </Label>
+        </VBox>
+
+        <!-- Scroll des règles -->
+        <ScrollPane fitToWidth="true" maxHeight="620" prefHeight="620" prefWidth="900"
+                    styleClass="rules-container" vbarPolicy="AS_NEEDED">
+            <VBox fx:id="rulesContent" spacing="30" styleClass="rules-content">
+
+                <!-- OBJECTIF -->
+                <VBox spacing="10" styleClass="rule-section">
+                    <Label styleClass="rule-title" text="1. OBJECTIF DU JEU" />
+                    <Label styleClass="rule-text" text="Brawl Arena est un jeu de duel stratégique. Chaque équipe contrôle deux brawlers. Le but est de réduire les points de vie de l'équipe adverse à zéro. L'équipe survivante remporte le match." wrapText="true" />
+                </VBox>
+
+                <!-- CONTRÔLES -->
+                <VBox spacing="10" styleClass="rule-section">
+                    <Label styleClass="rule-title" text="2. CONTRÔLES" />
+                    <VBox spacing="5" styleClass="rule-list">
+                        <Label styleClass="rule-text" text="• Attaque : inflige des dégâts à l’adversaire." wrapText="true" />
+                        <Label styleClass="rule-text" text="• Défense : restaure un peu de vie de façon aléatoire." wrapText="true" />
+                        <Label styleClass="rule-text" text="• Changement : change de brawler actif si nécessaire." wrapText="true" />
+                    </VBox>
+                </VBox>
+
+                <!-- PERSONNAGES -->
+                <VBox spacing="10" styleClass="rule-section">
+                    <Label styleClass="rule-title" text="3. PERSONNAGES" />
+                    <Label styleClass="rule-text" text="Chaque brawler possède des statistiques uniques scannées à partir de sa carte : santé, attaque, attaque spéciale et rareté." wrapText="true" />
+                </VBox>
+
+                <!-- MODES -->
+                <VBox spacing="10" styleClass="rule-section">
+                    <Label styleClass="rule-title" text="4. MODES DE JEU" />
+                    <VBox spacing="5" styleClass="rule-list">
+                        <Label styleClass="rule-text" text="• Mode 1v1 : deux joueurs s'affrontent avec 2 brawlers chacun." wrapText="true" />
+                        <Label styleClass="rule-text" text="• Mode équipe : bientôt disponible." wrapText="true" />
+                        <Label styleClass="rule-text" text="• Mode survie : à venir dans une future mise à jour." wrapText="true" />
+                    </VBox>
+                </VBox>
+
+                <!-- ASTUCES -->
+                <VBox spacing="10" styleClass="rule-section">
+                    <Label styleClass="rule-title" text="5. ASTUCES" />
+                    <VBox spacing="5" styleClass="rule-list">
+                        <Label styleClass="rule-text" text="• Alternez attaque et défense stratégiquement." wrapText="true" />
+                        <Label styleClass="rule-text" text="• Changez de brawler au bon moment pour survivre." wrapText="true" />
+                        <Label styleClass="rule-text" text="• Observez la santé ennemie avant d’attaquer." wrapText="true" />
+                        <Label styleClass="rule-text" text="• La stratégie compte autant que les stats." wrapText="true" />
+                    </VBox>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+
+        <!-- Bouton retour -->
+        <Button fx:id="btnBack" onAction="#goBack" prefHeight="40.0" prefWidth="180.0"
+                styleClass="control-button" text="Retour au menu" />
+    </VBox>
+</AnchorPane>

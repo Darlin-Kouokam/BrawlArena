@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane fx:id="rootPane" prefHeight="800.0" prefWidth="1000.0" stylesheets="@styles/other-styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="g62415.prj4.BrawlArena.Controller.MatchHistoryController">
+
+    <!-- 🔲 Image de fond -->
+    <ImageView fx:id="backgroundImage" fitHeight="800" fitWidth="1000">
+        <Image url="@images/RulesBackground.png" />
+    </ImageView>
+
+    <!-- 🏷️ Titre -->
+    <VBox alignment="TOP_CENTER" layoutY="20.0" prefWidth="1000" spacing="10">
+        <Label styleClass="section-title" text="Historique des Matchs" />
+        <Label styleClass="section-subtitle" text="Retrouvez les derniers combats enregistrés" />
+    </VBox>
+
+    <!-- 📊 Table des matchs -->
+    <TableView fx:id="recentMatchesTable" layoutX="117.0" layoutY="150.0" prefHeight="500" prefWidth="850" styleClass="matches-table">
+        <columns>
+            <TableColumn fx:id="colDate" prefWidth="128.0" text="Date" />
+            <TableColumn fx:id="colTeam1" prefWidth="142.4000244140625" text="Équipe 1" />
+            <TableColumn fx:id="colScore1" prefWidth="110.00003051757812" text="Score 1" />
+            <TableColumn fx:id="colTeam2" prefWidth="160.39996337890625" text="Équipe 2" />
+            <TableColumn fx:id="colScore2" prefWidth="152.5999755859375" text="Score 2" />
+            <TableColumn fx:id="colWinner" prefWidth="157.5999755859375" text="Vainqueur" />
+        </columns>
+        <placeholder>
+            <Label text="Aucun match encore enregistré" />
+        </placeholder>
+    </TableView>
+
+    <!-- 🔘 Boutons -->
+    <HBox alignment="CENTER" layoutX="370" layoutY="650" spacing="20" />
+     <Button fx:id="btnBack" layoutX="486.0" layoutY="670.0" onAction="#goBack" styleClass="control-button" text="⬅ Retour" />
+
+</AnchorPane>
